@@ -29,7 +29,6 @@ function App() {
 
     // Limita a 11 números
     v = v.slice(0, 11);
-
     v = v.replace(/(\d{3})(\d)/, "$1.$2");
     v = v.replace(/(\d{3})(\d)/, "$1.$2");
     v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
@@ -84,13 +83,14 @@ function App() {
   const [telefoneInput, setTelefoneInput] = useState("");
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
 
-  // --->  Criar as referências <--- //
+  // --->  Cria as referências <--- //
   const valorRef = useRef(null);
   const dataRef = useRef(null);
   const botaoRef = useRef(null);
   const cpfRef = useRef(null);
   const emailRef = useRef(null);
   const telefoneRef = useRef(null);
+  const formularioRef = useRef(null);
 
   // ---> Função para pular com Enter <--- //
   const pularFoco = (e, proximoCampo) => {
@@ -245,6 +245,14 @@ function App() {
 
     setIdEditando(item.id); // guarda o id que está sendo editado
     setMostrarFormulario(true); // abre o formulário
+
+    // 👇 FAZ A TELA SUBIR
+    setTimeout(() => {
+      formularioRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 100);
   };
 
   // O Java filtra no banco de dados e envia a lista pronta para o React, e aqui se exibe o que veio do backend sem precisar filtrar nada.
@@ -255,14 +263,13 @@ function App() {
       <h1>Sistema de Cobrança </h1>
 
       <div className="card">
-        {/* Se mostrarFormulario for falso ( ! ), mostra o botão inicial */}
         {!mostrarFormulario ? (
           <button onClick={() => setMostrarFormulario(true)}>
             ➕ Nova Cobrança
           </button>
         ) : (
-          /* Se for verdadeiro, mostra os campos para você digitar */
           <div
+            ref={formularioRef}
             style={{ display: "flex", flexDirection: "column", gap: "10px" }}
           >
             <input
@@ -319,6 +326,9 @@ function App() {
               onChange={(e) =>
                 setTelefoneInput(formatarTelefone(e.target.value))
               }
+              /* onChange={(e) =>
+                setTelefoneInput(formatarTelefone(e.target.value))
+              } */
               onKeyDown={(e) => pularFoco(e, botaoRef)}
             />
 
@@ -372,7 +382,19 @@ function App() {
                 })}
               </td>
               <td>{item.dataVencimento}</td>
-              <td>{item.status}</td>
+
+              <td>
+                <span
+                  className={
+                    item.status === "PENDENTE"
+                      ? "status-pendente"
+                      : "status-pago"
+                  }
+                >
+                  {item.status}
+                </span>
+              </td>
+
               <td>
                 <button
                   className="btn-editar"

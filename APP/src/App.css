@@ -6,7 +6,7 @@
 }
 /* Configurações básicas do corpo da página */
 body {
-  background-color: #f0f2f5; 
+ background: linear-gradient(135deg, #f0f4f8, #e6ecf5);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   display: flex;
   justify-content: center; 
@@ -212,4 +212,23 @@ input:focus {
 
 .btn-editar:hover {
   background-color: #2980b9;
+}
+
+/*Estilização do Status */
+.status-pendente {
+  background-color: #fdecea;
+  color: #b71c1c;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.status-pago {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  display: inline-block;
 }
