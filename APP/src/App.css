@@ -49,7 +49,8 @@ h1 {
 }
 
 input {
-  width: 350px;
+  width: 100%;
+  max-width: 500px;
   padding: 12px;
   border: 1px solid #dcdde1;
   border-radius: 8px;
@@ -267,4 +268,16 @@ input:focus {
 
 .botoes-formulario button {
   flex: 1;
+}
+
+/* === CAMPO DE BUSCA === */
+
+.busca-container {
+  margin-top: 50px;       /* cria espaço entre formulário e busca */
+  display: flex;
+  justify-content: center; /* centraliza horizontalmente */
+}
+
+.busca-container input {
+  max-width: 500px;
 }

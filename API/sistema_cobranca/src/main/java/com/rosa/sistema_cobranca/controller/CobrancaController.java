@@ -27,9 +27,9 @@ public class CobrancaController {
     @GetMapping
     public Page<Cobranca> listar(
             @RequestParam(required = false, defaultValue = "") String nome,
-            @PageableDefault(size = 10, sort = "nomeCliente", direction = Sort.Direction.ASC) Pageable pageable
+            @PageableDefault(size = 5, sort = "nomeCliente", direction = Sort.Direction.ASC) Pageable pageable
     ) {
-        return repository.findByNomeClienteContainingIgnoreCase(nome, pageable);
+        return repository.findByNomeClienteIgnoreCaseStartingWith(nome, pageable);
     }
 
     // Método para buscar os detalhes de uma única cobrança usando o ID

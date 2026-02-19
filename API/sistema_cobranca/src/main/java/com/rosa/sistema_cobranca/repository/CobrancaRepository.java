@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 @SuppressWarnings("NullableProblems")// Desativa os avisos do IntelliJ sobre valores nulos para manter o código limpo.
 public interface CobrancaRepository extends JpaRepository<Cobranca, Long> {
-    Page<Cobranca> findByNomeClienteContainingIgnoreCase(String nome, Pageable pageable);
+    Page<Cobranca> findByNomeClienteIgnoreCaseStartingWith(String nome, Pageable pageable);
 }
 
 
