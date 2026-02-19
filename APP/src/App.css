@@ -232,3 +232,39 @@ input:focus {
   font-weight: bold;
   display: inline-block;
 }
+
+
+/* === FORMULÁRIO ORGANIZADO === */
+
+.formulario-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.campo label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.formulario-container input {
+  width: 100%; /* sobrescreve os 350px */
+}
+
+.botoes-formulario {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.botoes-formulario button {
+  flex: 1;
+}

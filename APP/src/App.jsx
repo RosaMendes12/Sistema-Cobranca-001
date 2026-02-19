@@ -216,6 +216,12 @@ function App() {
   };
 
   const atualizarStatusCobranca = async (id) => {
+    const confirmar = window.confirm(
+      "Tem certeza que deseja marcar esta cobrança como PAGA?"
+    );
+
+    if (!confirmar) return;
+
     try {
       const resposta = await api.put(`/cobranca/${id}/pagar/`);
 
@@ -228,6 +234,17 @@ function App() {
       console.error("Erro ao atualizar status:", erro);
       alert("Não foi possível atualizar o status.");
     }
+  };
+
+  const resetarFormulario = () => {
+    setNomeInput("");
+    setValorInput("");
+    setVencimentoInput("");
+    setCpfInput("");
+    setEmailInput("");
+    setTelefoneInput("");
+    setPagamentoInput("");
+    setIdEditando(null);
   };
 
   const editarCobranca = (item) => {
@@ -246,7 +263,7 @@ function App() {
     setIdEditando(item.id); // guarda o id que está sendo editado
     setMostrarFormulario(true); // abre o formulário
 
-    // 👇 FAZ A TELA SUBIR
+    //  FAZ A TELA SUBIR
     setTimeout(() => {
       formularioRef.current?.scrollIntoView({
         behavior: "smooth",
@@ -264,83 +281,102 @@ function App() {
 
       <div className="card">
         {!mostrarFormulario ? (
-          <button onClick={() => setMostrarFormulario(true)}>
+          <button
+            onClick={() => {
+              resetarFormulario();
+              setMostrarFormulario(true);
+            }}
+          >
             ➕ Nova Cobrança
           </button>
         ) : (
-          <div
-            ref={formularioRef}
-            style={{ display: "flex", flexDirection: "column", gap: "10px" }}
-          >
-            <input
-              type="text"
-              placeholder="Nome do Cliente"
-              value={nomeClienteInput}
-              onChange={(e) => setNomeInput(e.target.value)}
-              // --- Quando apertar Enter aqui, vai para o Valor --- //
-              onKeyDown={(e) => pularFoco(e, valorRef)}
-            />
+          <div ref={formularioRef} className="formulario-container">
+            <div className="campo">
+              <label>Nome do Cliente</label>
+              <input
+                type="text"
+                value={nomeClienteInput}
+                onChange={(e) => setNomeInput(e.target.value)}
+                onKeyDown={(e) => pularFoco(e, valorRef)}
+              />
+            </div>
 
-            <input
-              ref={valorRef}
-              type="text" // Mudei para text para a máscara funcionar
-              placeholder="Valor R$ 0,00"
-              value={valorInput}
-              // Aplica a máscara e bloqueia letras ao mesmo tempo:
-              onChange={(e) => setValorInput(formatarMoeda(e.target.value))}
-              onKeyDown={(e) => pularFoco(e, dataRef)}
-            />
+            <div className="campo">
+              <label>Valor</label>
+              <input
+                ref={valorRef}
+                type="text"
+                value={valorInput}
+                onChange={(e) => setValorInput(formatarMoeda(e.target.value))}
+                onKeyDown={(e) => pularFoco(e, dataRef)}
+              />
+            </div>
 
-            <input
-              ref={dataRef}
-              type="date"
-              value={dataVencimentoInput}
-              onChange={(e) => setVencimentoInput(e.target.value)}
-              // --- Ao apertar ENTER aqui, foca no botão de Salvar ---
-              onKeyDown={(e) => pularFoco(e, cpfRef)}
-            />
+            <div className="campo">
+              <label>Data de Vencimento</label>
+              <input
+                ref={dataRef}
+                type="date"
+                value={dataVencimentoInput}
+                onChange={(e) => setVencimentoInput(e.target.value)}
+                onKeyDown={(e) => pularFoco(e, cpfRef)}
+              />
+            </div>
 
-            <input
-              ref={cpfRef}
-              type="text"
-              placeholder="CPF"
-              value={cpfInput}
-              onChange={(e) => setCpfInput(formatarCpf(e.target.value))}
-              onKeyDown={(e) => pularFoco(e, emailRef)}
-            />
+            <div className="campo">
+              <label>CPF</label>
+              <input
+                ref={cpfRef}
+                type="text"
+                value={cpfInput}
+                onChange={(e) => setCpfInput(formatarCpf(e.target.value))}
+                onKeyDown={(e) => pularFoco(e, emailRef)}
+              />
+            </div>
 
-            <input
-              ref={emailRef}
-              type="email"
-              placeholder="Email"
-              value={emailInput}
-              onChange={(e) => setEmailInput(e.target.value)}
-              onKeyDown={(e) => pularFoco(e, telefoneRef)}
-            />
+            <div className="campo">
+              <label>Email</label>
+              <input
+                ref={emailRef}
+                type="email"
+                value={emailInput}
+                onChange={(e) => setEmailInput(e.target.value)}
+                onKeyDown={(e) => pularFoco(e, telefoneRef)}
+              />
+            </div>
 
-            <input
-              ref={telefoneRef}
-              type="text"
-              placeholder="Telefone"
-              value={telefoneInput}
-              onChange={(e) =>
-                setTelefoneInput(formatarTelefone(e.target.value))
-              }
-              /* onChange={(e) =>
-                setTelefoneInput(formatarTelefone(e.target.value))
-              } */
-              onKeyDown={(e) => pularFoco(e, botaoRef)}
-            />
+            <div className="campo">
+              <label>Telefone</label>
+              <input
+                ref={telefoneRef}
+                type="text"
+                value={telefoneInput}
+                onChange={(e) =>
+                  setTelefoneInput(formatarTelefone(e.target.value))
+                }
+                onKeyDown={(e) => pularFoco(e, botaoRef)}
+              />
+            </div>
 
-            <button ref={botaoRef} onClick={criarCobranca}>
-              Salvar Cobrança
-            </button>
-            <button
-              onClick={() => setMostrarFormulario(false)}
-              style={{ backgroundColor: "gray" }}
-            >
-              Cancelar
-            </button>
+            <div className="botoes-formulario">
+              <button
+                ref={botaoRef}
+                onClick={criarCobranca}
+                className="btn-salvar"
+              >
+                Salvar Cobrança
+              </button>
+
+              <button
+                onClick={() => {
+                  resetarFormulario();
+                  setMostrarFormulario(false);
+                }}
+                className="btn-cancelar"
+              >
+                Cancelar
+              </button>
+            </div>
           </div>
         )}
       </div>
