@@ -74,9 +74,7 @@ function App() {
   return (
     <>
       <div ref={topoRef}></div>
-
       <h1>Sistema de Cobrança</h1>
-
       {!mostrarFormulario && (
         <button
           onClick={() => {
@@ -87,7 +85,6 @@ function App() {
           ➕ Nova Cobrança
         </button>
       )}
-
       {mostrarFormulario && (
         <CobrancaForm
           onSalvar={salvar}
@@ -96,7 +93,6 @@ function App() {
           loading={loading}
         />
       )}
-
       <div className="busca-container">
         <input
           placeholder="Buscar por nome..."
@@ -104,7 +100,6 @@ function App() {
           onChange={(e) => setPesquisa(e.target.value)}
         />
       </div>
-
       <CobrancaTable
         cobrancas={cobrancas}
         onEditar={(item) => {
@@ -113,7 +108,6 @@ function App() {
         }}
         onPagar={pagar}
       />
-
       <Pagination
         paginaAtual={paginaAtual}
         totalPaginas={totalPaginas}

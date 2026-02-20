@@ -1,10 +1,14 @@
-/*  Reset para limpar estilos do navegador e centralizar */
+/* ==========================================================================
+   Reset para limpar estilos do navegador e centralizar
+   ========================================================================== */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-/* Configurações básicas do corpo da página */
+/* ==========================================================================
+  Configurações básicas do corpo da página 
+   ========================================================================== */
 body {
  background: linear-gradient(135deg, #f0f4f8, #e6ecf5);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -13,14 +17,6 @@ body {
   min-height: 100vh;
 }
 
-/*  Container da Lista de Cobranças, esse grid ajusta a quantidade de colunas sozinho conforme o tamanho da tela  */
-.lista-container {
-  display: grid;
-  /* Divide em colunas: cada card tem no mínimo 250px e cresce para ocupar o espaço que sobrar */
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 20px; /* Espaço entre as cobranças */
-  padding: 20px;
-}
 
 h1 {
   color: #2c3e50;
@@ -28,7 +24,9 @@ h1 {
   text-align: center;
 }
 
-/*  Card do Formulário (Onde você clica em Nova Cobrança) */
+/* ==========================================================================
+ Card do Formulário (Onde você clica em Nova Cobrança)
+   ========================================================================== */
 .card-input {
   background: white;
   padding: 20px;
@@ -40,12 +38,37 @@ h1 {
   flex-direction: column;
   align-items: center;
 }
-
+/* ==========================================================================
+   FORMULÁRIOS E INPUTS
+   ========================================================================== */
 .formulario {
   display: flex;
   flex-direction: column;
   gap: 15px;
   width: 100%;
+}
+
+.formulario-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.campo label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.formulario-container input {
+  width: 100%; 
 }
 
 input {
@@ -61,6 +84,7 @@ input {
 
 input:focus {
   border-color: #4a90e2;
+  
 }
 
 .item-cobranca:hover {
@@ -68,8 +92,9 @@ input:focus {
 }
 
 
-
-/* Botões Estilizados */
+/* ==========================================================================
+   Botões Estilizados
+   ========================================================================== */
 .btn-nova {
   background: #4a90e2;
   color: white;
@@ -83,7 +108,7 @@ input:focus {
 
 .btn-salvar {
   background: #27ae60;
-  color: white;
+  color: rgb(255, 255, 255);
   border: none;
   padding: 12px;
   border-radius: 8px;
@@ -92,8 +117,8 @@ input:focus {
 }
 
 .btn-cancelar {
-  background: #95a5a6;
-  color: white;
+  background: #ced4d4;
+  color: rgb(132, 123, 123);
   border: none;
   padding: 12px;
   border-radius: 8px;
@@ -117,7 +142,33 @@ input:focus {
   gap: 10px;
 }
 
-/* Estilização dos Controles de Paginação */
+/* Estilização do Botão Editar */
+.btn-editar {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.btn-editar:hover {
+  background-color: #2980b9;
+}
+
+.botoes-formulario {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.botoes-formulario button {
+  flex: 1;
+}
+/* ==========================================================================
+   Estilização dos Controles de Paginação
+   ========================================================================== */
 .paginacao-controles {
   display: flex;
   justify-content: center;
@@ -155,7 +206,9 @@ input:focus {
   color: #2c3e50;
 }
 
-/*grid  */
+/* ==========================================================================
+   Estilização da Tabela de Cobranças
+   ========================================================================== */
 
 .tabela-cobranca {
   width: 100%;
@@ -199,23 +252,9 @@ input:focus {
   background-color: #e67e22;
 }
 
-
-/* Estilização do Botão Editar */
-.btn-editar {
-  background-color: #3498db;
-  color: white;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 6px;
-  cursor: pointer;
-  margin-right: 8px;
-}
-
-.btn-editar:hover {
-  background-color: #2980b9;
-}
-
-/*Estilização do Status */
+/* ==========================================================================
+   Estilização do Status
+   ========================================================================== */
 .status-pendente {
   background-color: #fdecea;
   color: #b71c1c;
@@ -234,44 +273,9 @@ input:focus {
   display: inline-block;
 }
 
-
-/* === FORMULÁRIO ORGANIZADO === */
-
-.formulario-container {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.campo {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.campo label {
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.formulario-container input {
-  width: 100%; /* sobrescreve os 350px */
-}
-
-.botoes-formulario {
-  display: flex;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.botoes-formulario button {
-  flex: 1;
-}
-
-/* === CAMPO DE BUSCA === */
-
+/* ==========================================================================
+   Campo de Busca
+   ========================================================================== */
 .busca-container {
   margin-top: 50px;       /* cria espaço entre formulário e busca */
   display: flex;
