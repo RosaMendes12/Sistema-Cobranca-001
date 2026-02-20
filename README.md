@@ -82,7 +82,7 @@ Um sistema para gerenciamento de cobranças de clientes, permitindo o cadastro, 
 
 - Execute o projeto via sua IDE ou terminal:
 
-```Bash
+```bash
 mvn spring-boot:run
 ```
 
@@ -90,7 +90,7 @@ mvn spring-boot:run
 
 Entre na pasta do projeto:
 
-```Bash
+```bash
 npm install
 npm run dev
 ```
