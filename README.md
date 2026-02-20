@@ -1,96 +1,107 @@
-# Sistema de Cobrança
+# 💰 Sistema de Gestão de Cobranças
 
-## 🚀Tecnologias Utilizadas
+Um sistema para gerenciamento de cobranças de clientes, permitindo o cadastro, edição, busca e controle de pagamentos. Desenvolvido com foco em usabilidade e agilidade no preenchimento de dados.
 
-### Frontend
+## 🛠️Tecnologias Utilizadas
 
-- React 19 & Vite: Biblioteca principal para criação de interfaces modernas e rápidas.
+### Front-end
 
-- Axios: Utilizado para conectar o frontend com a sua API de cobranças.
+- **React19 (vite)**: Biblioteca base para a construção da interface.
 
-- HTML5 & CSS3: Estrutura de dados e estilização visual do sistema.
+- **Axios**: Cliente HTTP para consumo da API.
 
-### Backend
+- **Hooks** (useState, useEffect, useRef): para controle de fluxo e UX.
 
-- Java 21: Versão estável mais recente (LTS) com foco em performance.
+- **CSS3**: Estilização personalizada com layouts flexíveis.
 
-- Spring Boot 3: Framework para criação da API REST.
+### Back-end (API)
 
-- Spring Data JPA: Abstração da camada de banco de dados, incluindo suporte a Pagination & Sorting.
+- **Java 21**: Versão mais recente com foco em performance.
 
-- MySQL: Armazenamento persistente dos dados de cobrança.
+- **Spring Boot 3**: Framework para agilidade no desenvolvimento.
 
-## 🛠️ Como Executar o Projeto
+- **Spring Data JPA**: Abstração da camada de persistência.
 
-### 1. Pré-requisitos
+- **MySQL**: Banco de dados relacional para armazenamento seguro.
 
-- Node.js versão 24.13.0 instalado.
-- Java JDK 21.
-- MySQL Server rodando.
+- **Bean Validation**: Garantia de integridade dos dados no servidor.
 
-### 2. Configuração do Banco de Dados
+- **Lombok**: Redução de código boilerplate (Getters/Setters).
 
-No MySQL, crie o banco de dados:
+## ✨Funcionalidades principais
 
+### No Frontend
+
+- **Máscaras Automáticas**: Formatação em tempo real para CPF, Telefone e Moeda (BRL).
+
+- **Fluxo por Teclado**: Função pularFoco que permite navegar entre os campos do formulário usando a tecla Enter.
+
+**Paginação Inteligente**: Navegação por páginas controlada pelo backend para suportar grandes volumes de dados.
+
+- **Busca em Tempo Real**: Filtro de clientes por nome diretamente na barra de busca.
+
+- **Auto-Scroll**: O sistema centraliza o formulário automaticamente ao iniciar uma edição ou nova cobrança.
+
+### No Backend (Regras de Negócio)
+
+- **CRUD quase completo**: Endpoints para listar, buscar por ID, criar, atualizar.
+
+- **Baixa Automática**: Endpoint específico para registrar pagamentos, que define o status como PAGO e registra a data exata da transação.
+
+- **CORS Configurado**: Pronto para comunicação segura entre domínios diferentes.
+
+## 📂 Estrutura do Projeto
+
+### Backend (Spring Boot)
+
+- **controller**: Endpoints REST da aplicação.
+
+- **entity**: Modelagem das tabelas do banco de dados (Cobranca, Status).
+
+- **repository**: Interfaces de comunicação com o banco (Spring Data JPA).
+
+- **service**: Camada de lógica de negócio.
+
+### Frontend (React)
+
+- **CobrancaForm**: Componente com lógica de máscaras e referências de foco.
+
+- **CobrancaTable**: Exibição dos dados com tratamento de moedas e datas.
+
+- **Pagination**: Controle visual da navegação entre páginas.
+
+## 🚀 Como Executar
+
+1. **Backend**
+
+- Certifique-se de ter o MySQL instalado e um banco chamado cobranca_db criado.
+
+- Configure suas credenciais no arquivo application.properties.
+
+- Execute o projeto via sua IDE ou terminal:
+
+```Bash
+mvn spring-boot:run
 ```
-SQL
 
- CREATE DATABASE cobranca_db;
+2. **Frontend**
 
-```
+Entre na pasta do projeto:
 
-### 3. Executando o Backend
-
-- Navegue até a pasta API Backend.
-- Verifique o arquivo src/main/resources/application.properties e ajuste seu usuário/senha do MySQL.
-- Execute o projeto via sua IDE (IntelliJ/VS Code) ou pelo terminal:
-
-```
-Bash
-
-./mvnw spring-boot:run
-
-```
-
-O servidor estará disponível em: http://localhost:8080
-
-### 4. Executando o Frontend
-
-- Navegue até a pasta APP Frontend.
-- Instale as dependências e inicie:
-
-```
-Bash
-
+```Bash
 npm install
 npm run dev
-
 ```
-
-O frontend estará disponível em: http://localhost:5173
-
-## 📌 Funcionalidades Principais
-
-- Máscara de Moeda Dinâmica: O campo de valor formata automaticamente enquanto o usuário digita (R$ 0,00) e bloqueia letras.
-
-- Foco Inteligente: Ao preencher um campo e apertar Enter, o foco pula automaticamente para o próximo campo ou botão.
-
-- Paginação de Resultados: Listagem otimizada que carrega os dados em partes, garantindo rapidez mesmo com grandes volumes de registros.
-
-- Gestão de Status: Interface intuitiva que permite dar baixa em cobranças com apenas um clique.
-- Validação de Dados (Frontend e Backend): Garante a integridade dos dados impedindo cadastros com valores zerados ou nomes vazios, exibindo alertas amigáveis ao usuário.
-
-- Interface e Layout (CSS Grid): Para a exibição das cobranças, utilizei o CSS Grid Layout. Essa escolha foi feita para garantir que o sistema seja totalmente responsivo e organizado.
 
 ## 📂 Estrutura de Endpoints (API)
 
 | Método   | Endpoint                | Descrição                                     |
 | :------- | :---------------------- | :-------------------------------------------- |
-| **GET**  | `/cobranca?page=0`      | Lista cobranças com paginação                 |
+| **GET**  | `/cobranca?page=...`    | Lista cobranças com paginação                 |
 | **POST** | `/cobranca`             | Cria uma nova cobrança (Inicia como PENDENTE) |
 | **PUT**  | `/cobranca/{id}`        | Atualiza todos os dados de uma cobrança       |
-| **PUT**  | `/cobranca/{id}/pagar/` | Altera o status para PAGO                     |
+| **PUT**  | `/cobranca/{id}/pagar/` | Registra pagamento e data atual               |
 
 ## 👩‍💻 Desenvolvido por:
 
-Rosa Mendes - React & Spring Boot Developer
+Rosa Mendes
