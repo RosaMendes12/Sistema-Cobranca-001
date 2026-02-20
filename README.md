@@ -2,6 +2,8 @@
 
 Um sistema para gerenciamento de cobranças de clientes, permitindo o cadastro, edição, busca e controle de pagamentos. Desenvolvido com foco em usabilidade e agilidade no preenchimento de dados.
 
+![alt text](<sistema cobrança .jpeg>)
+
 ## 🛠️Tecnologias Utilizadas
 
 ### Front-end

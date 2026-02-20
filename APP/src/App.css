@@ -105,8 +105,8 @@ input:focus {
   cursor: pointer;
   transition: background 0.3s;
   border-radius: 15px;
-
 }
+
 
 .btn-salvar {
   background: #27ae60;
@@ -290,7 +290,7 @@ input:focus {
     padding: 5px; /* Reduza o preenchimento interno */
     box-sizing: border-box; /* Garante que o padding não aumente a caixa */
     padding-top: 25px; /* Faz com que a caixa aumente de tamanho para baixo */
-    
+     margin-left: auto; /* Move para a direita */
 }
 
 .busca-container input {

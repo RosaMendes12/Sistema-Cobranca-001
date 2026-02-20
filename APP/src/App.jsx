@@ -78,6 +78,7 @@ function App() {
       <div ref={topoRef}></div>
 
       <h1>Sistema de Cobrança</h1>
+
       {!mostrarFormulario && (
         <button
           className="btn-novaCobranca"
