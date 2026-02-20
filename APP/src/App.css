@@ -22,6 +22,7 @@ h1 {
   color: #2c3e50;
   margin-bottom: 30px;
   text-align: center;
+  
 }
 
 /* ==========================================================================
@@ -95,15 +96,16 @@ input:focus {
 /* ==========================================================================
    Botões Estilizados
    ========================================================================== */
-.btn-nova {
-  background: #4a90e2;
-  color: white;
+.btn-novaCobranca {
+  background: #7c9fc7;
+  color: rgb(255, 255, 255);
   border: none;
   padding: 12px 30px;
-  border-radius: 50px;
   font-weight: bold;
   cursor: pointer;
   transition: background 0.3s;
+  border-radius: 15px;
+
 }
 
 .btn-salvar {
@@ -188,6 +190,7 @@ input:focus {
   font-weight: bold;
   cursor: pointer;
   transition: background 0.3s;
+  margin-top:-25px;
 }
 
 .paginacao-controles button:hover:not(:disabled) {
@@ -215,6 +218,7 @@ input:focus {
   border-collapse: collapse; /* junta as bordas */
   margin-top: 20px;
   background-color: white;
+  
 }
 
 .tabela-cobranca th {
@@ -222,6 +226,7 @@ input:focus {
   color: white;
   padding: 12px;
   text-align: left;
+  
 }
 
 .tabela-cobranca td {
@@ -277,11 +282,21 @@ input:focus {
    Campo de Busca
    ========================================================================== */
 .busca-container {
-  margin-top: 50px;       /* cria espaço entre formulário e busca */
+  margin-top: -20px;       /* cria espaço entre formulário e busca */
   display: flex;
   justify-content: center; /* centraliza horizontalmente */
+    width: 180px; /* Ajuste para o tamanho desejado */
+    height: 40px; /* Ajuste a altura */
+    padding: 5px; /* Reduza o preenchimento interno */
+    box-sizing: border-box; /* Garante que o padding não aumente a caixa */
+    padding-top: 25px; /* Faz com que a caixa aumente de tamanho para baixo */
+    
 }
 
 .busca-container input {
   max-width: 500px;
 }
+
+
+
+

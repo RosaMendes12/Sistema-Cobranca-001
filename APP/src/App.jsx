@@ -45,8 +45,10 @@ function App() {
     try {
       if (cobrancaEditando) {
         await api.put(`/cobranca/${cobrancaEditando.id}`, dados);
+        alert("Cobrança atualizada com sucesso!"); // Alerta para edição
       } else {
         await api.post("/cobranca", dados);
+        alert("Nova cobrança cadastrada com sucesso!"); // Alerta para nova
       }
 
       setMostrarFormulario(false);
@@ -74,9 +76,11 @@ function App() {
   return (
     <>
       <div ref={topoRef}></div>
+
       <h1>Sistema de Cobrança</h1>
       {!mostrarFormulario && (
         <button
+          className="btn-novaCobranca"
           onClick={() => {
             setCobrancaEditando(null);
             setMostrarFormulario(true);
