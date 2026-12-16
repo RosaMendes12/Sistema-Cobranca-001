@@ -1,35 +1,36 @@
-import { useState, useEffect, useRef } from "react";
-//---Remove caracteres não numéricos e aplica formatação de CPF (000.000.000-00) ---//
-const aplicarMascaraCPF = (valor) => {
-  // 1. Remove tudo que não é número e limita a 11 caracteres
-  const apenasNumeros = valor.replace(/\D/g, "").slice(0, 11);
-  // 2. Aplica a formatação baseada na quantidade de números digitados
-  return apenasNumeros
-    .replace(/(\d{3})(\d)/, "$1.$2") // Primeiro ponto
-    .replace(/(\d{3})(\d)/, "$1.$2") // Segundo ponto
-    .replace(/(\d{3})(\d{1,2})$/, "$1-$2"); // Hífen
-};
-// Formata telefone para (99) 99999-9999
-const aplicarMascaraTelefone = (valor) => {
-  return valor
-    .replace(/\D/g, "")
-    .replace(/(\d{2})(\d)/, "($1) $2")
-    .replace(/(\d{5})(\d)/, "$1-$2")
-    .replace(/(-\d{4})\d+?$/, "$1") // Garante que não ultrapasse 11 dígitos
-    .slice(0, 15);
-};
+import { useState, useRef } from "react";
 
-function CobrancaForm({ onSalvar, onCancelar, cobrancaEditando, loading }) {
-  const [form, setForm] = useState({
-    nomeCliente: "",
-    valor: "",
-    dataVencimento: "",
-    cpf: "",
-    email: "",
-    telefone: "",
-  });
+import {
+  aplicarMascaraCPF,
+  aplicarMascaraTelefone,
+  aplicarMascaraMoeda,
+  formatarMoeda,
+  limparValor,
+} from "../utils/formatadores";
 
-  // Referências para manipulação direta do foco nos elementos do DOM
+function CobrancaForm({
+  onSalvar,
+  onCancelar,
+  cobrancaEditando,
+  loading,
+}) {
+  // Inicializa os campos para cadastro ou edição
+  const [form, setForm] = useState(() => ({
+    ...cobrancaEditando,
+    nomeCliente: cobrancaEditando?.nomeCliente ?? "",
+    valor:
+      cobrancaEditando?.valor != null
+        ? formatarMoeda(cobrancaEditando.valor)
+        : "",
+    dataVencimento: cobrancaEditando?.dataVencimento ?? "",
+    cpf: aplicarMascaraCPF(cobrancaEditando?.cpf),
+    email: cobrancaEditando?.email ?? "",
+    telefone: aplicarMascaraTelefone(
+      cobrancaEditando?.telefone
+    ),
+  }));
+
+  // Referências para navegação entre os campos
   const nomeRef = useRef(null);
   const valorRef = useRef(null);
   const dataRef = useRef(null);
@@ -38,141 +39,164 @@ function CobrancaForm({ onSalvar, onCancelar, cobrancaEditando, loading }) {
   const telefoneRef = useRef(null);
   const botaoSalvarRef = useRef(null);
 
-  // --- Função para poder pular ao clicar em ENTER ---
+  // Navegação utilizando Enter
   const pularFoco = (e, proximoCampoRef) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      if (proximoCampoRef && proximoCampoRef.current) {
-        proximoCampoRef.current.focus();
-      }
+      proximoCampoRef.current?.focus();
     }
   };
 
-  // Preenche o formulário quando o componente recebe dados para edição
-  useEffect(() => {
-    if (cobrancaEditando) {
-      setForm({
-        ...cobrancaEditando,
-        // Converte o valor numérico vindo da API para formato de moeda brasileira
-        valor: cobrancaEditando.valor.toLocaleString("pt-BR", {
-          style: "currency",
-          currency: "BRL",
-        }),
-      });
-    }
-  }, [cobrancaEditando]);
-
-  const formatarMoeda = (valor) => {
-    let v = valor.replace(/\D/g, "");
-    if (!v) return "";
-    return (Math.abs(v) / 100).toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
-  };
-  // Converte a string formatada "R$ 1.234,56" de volta para número 1234.56 para persistência
-  const limparValor = (valor) => {
-    return parseFloat(
-      valor.replace("R$", "").replace(/\./g, "").replace(",", ".").trim()
-    );
-  };
-
+  // Atualiza os campos do formulário
   const handleChange = (campo, valor) => {
-    setForm({ ...form, [campo]: valor });
+    setForm((anterior) => ({
+      ...anterior,
+      [campo]: valor,
+    }));
   };
 
-  const handleSubmit = () => {
+  // Valida e envia os dados
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (loading) return;
+
     const valorLimpo = limparValor(form.valor);
 
-    // Validações básicas de segurança antes da submissão
     if (!form.nomeCliente.trim()) {
       alert("Nome obrigatório");
+      nomeRef.current?.focus();
       return;
     }
 
-    if (isNaN(valorLimpo) || valorLimpo <= 0) {
+    if (!Number.isFinite(valorLimpo) || valorLimpo <= 0) {
       alert("Valor inválido");
+      valorRef.current?.focus();
       return;
     }
 
-    // Envia os dados finais e formatados para serem salvos no banco de dados através do componente pai
     onSalvar({
       ...form,
+      nomeCliente: form.nomeCliente.trim(),
       valor: valorLimpo,
+      email: form.email.trim(),
     });
   };
 
-  /* Renderização do formulário de cobrança.
-  Utiliza refs para gerenciar a navegação via teclado (Enter/Tab) entre os campos 
-  e máscaras específicas para formatação de dados em tempo real.
-*/
   return (
-    <div className="formulario-container">
+    <form
+      className="formulario-container"
+      onSubmit={handleSubmit}
+    >
       <input
         ref={nomeRef}
         placeholder="Nome"
+        aria-label="Nome do cliente"
         value={form.nomeCliente}
-        onChange={(e) => handleChange("nomeCliente", e.target.value)}
-        onKeyDown={(e) => pularFoco(e, valorRef)} // Pula para Valor
+        disabled={loading}
+        onChange={(e) =>
+          handleChange("nomeCliente", e.target.value)
+        }
+        onKeyDown={(e) => pularFoco(e, valorRef)}
       />
 
       <input
         ref={valorRef}
         placeholder="Valor"
+        aria-label="Valor da cobrança"
+        inputMode="numeric"
         value={form.valor}
-        onChange={(e) => handleChange("valor", formatarMoeda(e.target.value))}
-        onKeyDown={(e) => pularFoco(e, dataRef)} // Pula para Data
+        disabled={loading}
+        onChange={(e) =>
+          handleChange(
+            "valor",
+            aplicarMascaraMoeda(e.target.value)
+          )
+        }
+        onKeyDown={(e) => pularFoco(e, dataRef)}
       />
 
       <input
         ref={dataRef}
         type="date"
+        aria-label="Data de vencimento"
         value={form.dataVencimento}
-        onChange={(e) => handleChange("dataVencimento", e.target.value)}
-        onKeyDown={(e) => pularFoco(e, cpfRef)} // Pula para CPF
+        disabled={loading}
+        onChange={(e) =>
+          handleChange("dataVencimento", e.target.value)
+        }
+        onKeyDown={(e) => pularFoco(e, cpfRef)}
       />
 
       <input
         ref={cpfRef}
         placeholder="CPF"
+        aria-label="CPF"
+        inputMode="numeric"
+        maxLength={14}
         value={form.cpf}
-        onChange={(e) => handleChange("cpf", aplicarMascaraCPF(e.target.value))}
-        onKeyDown={(e) => pularFoco(e, emailRef)} // Pula para Email
+        disabled={loading}
+        onChange={(e) =>
+          handleChange(
+            "cpf",
+            aplicarMascaraCPF(e.target.value)
+          )
+        }
+        onKeyDown={(e) => pularFoco(e, emailRef)}
       />
 
       <input
         ref={emailRef}
-        placeholder="Email"
+        type="email"
+        placeholder="E-mail"
+        aria-label="E-mail"
         value={form.email}
-        onChange={(e) => handleChange("email", e.target.value)}
-        onKeyDown={(e) => pularFoco(e, telefoneRef)} // Pula para Telefone
+        disabled={loading}
+        onChange={(e) =>
+          handleChange("email", e.target.value)
+        }
+        onKeyDown={(e) => pularFoco(e, telefoneRef)}
       />
 
       <input
         ref={telefoneRef}
+        type="tel"
         placeholder="Telefone"
+        aria-label="Telefone"
+        maxLength={15}
         value={form.telefone}
+        disabled={loading}
         onChange={(e) =>
-          handleChange("telefone", aplicarMascaraTelefone(e.target.value))
+          handleChange(
+            "telefone",
+            aplicarMascaraTelefone(e.target.value)
+          )
         }
-        onKeyDown={(e) => pularFoco(e, botaoSalvarRef)} // Pula para o Botão Salvar
+        onKeyDown={(e) =>
+          pularFoco(e, botaoSalvarRef)
+        }
       />
 
       <div className="botoes-formulario">
         <button
           ref={botaoSalvarRef}
-          onClick={handleSubmit}
+          type="submit"
           disabled={loading}
           className="btn-salvar"
         >
           {loading ? "Salvando..." : "Salvar"}
         </button>
 
-        <button onClick={onCancelar} className="btn-cancelar">
+        <button
+          type="button"
+          onClick={onCancelar}
+          disabled={loading}
+          className="btn-cancelar"
+        >
           Cancelar
         </button>
       </div>
-    </div>
+    </form>
   );
 }
 

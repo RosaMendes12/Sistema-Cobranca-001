@@ -91,12 +91,13 @@ function App() {
         </button>
       )}
       {mostrarFormulario && (
-        <CobrancaForm
-          onSalvar={salvar}
-          onCancelar={() => setMostrarFormulario(false)}
-          cobrancaEditando={cobrancaEditando}
-          loading={loading}
-        />
+       <CobrancaForm
+  key={cobrancaEditando?.id ?? "nova-cobranca"}
+  onSalvar={salvar}
+  onCancelar={() => setMostrarFormulario(false)}
+  cobrancaEditando={cobrancaEditando}
+  loading={loading}
+/>
       )}
       <div className="busca-container">
         <input
