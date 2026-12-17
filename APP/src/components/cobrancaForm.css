@@ -1,0 +1,280 @@
+/* ==========================================
+   CARD DO FORMULÁRIO
+========================================== */
+
+.cobranca-form-card {
+  width: 100%;
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 28px;
+
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.cobranca-form-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cobranca-form-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  background-color: #eff6ff;
+  color: #2563eb;
+  border-radius: 12px;
+}
+
+.cobranca-form-header h2 {
+  margin: 0 0 5px;
+
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.cobranca-form-header p {
+  margin: 0;
+
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* ==========================================
+   GRID DO FORMULÁRIO
+========================================== */
+
+.cobranca-form {
+  width: 100%;
+}
+
+.cobranca-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cobranca-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.cobranca-campo.campo-completo {
+  grid-column: 1 / -1;
+}
+
+/* ==========================================
+   LABELS E INPUTS
+========================================== */
+
+.cobranca-campo label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cobranca-campo label span {
+  color: #dc2626;
+}
+
+.cobranca-campo input {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 46px;
+
+  padding: 12px 14px;
+
+  background-color: #ffffff;
+  color: #0f172a;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  font-size: 14px;
+  outline: none;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.cobranca-campo input::placeholder {
+  color: #94a3b8;
+}
+
+.cobranca-campo input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.cobranca-campo input:disabled {
+  background-color: #f1f5f9;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   VALIDAÇÃO E MENSAGENS DE ERRO
+========================================== */
+
+.cobranca-campo input.campo-invalido {
+  border-color: #dc2626;
+  background-color: #fffafa;
+}
+
+.cobranca-campo input.campo-invalido:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.mensagem-erro-campo {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+
+  color: #dc2626;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mensagem-erro-campo svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cobranca-campos-obrigatorios {
+  margin: 20px 0;
+
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+.cobranca-form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #e2e8f0;
+}
+
+.cobranca-form-acoes button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 12px 20px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.cobranca-btn-cancelar {
+  background-color: #ffffff;
+  color: #475569;
+
+  border: 1px solid #cbd5e1;
+}
+
+.cobranca-btn-cancelar:hover:not(:disabled) {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.cobranca-btn-salvar {
+  background-color: #2563eb;
+  color: #ffffff;
+
+  border: 1px solid #2563eb;
+}
+
+.cobranca-btn-salvar:hover:not(:disabled) {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.cobranca-form-acoes button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.cobranca-form-acoes button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 600px) {
+  .cobranca-form-card {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .cobranca-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .cobranca-form-header {
+    align-items: flex-start;
+  }
+
+  .cobranca-form-header h2 {
+    font-size: 19px;
+  }
+
+  .cobranca-form-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .cobranca-form-acoes button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cobranca-campo input,
+  .cobranca-form-acoes button {
+    transition: none;
+  }
+}
