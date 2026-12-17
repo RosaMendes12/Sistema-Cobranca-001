@@ -1,35 +1,66 @@
 import { useState, useEffect, useRef } from "react";
-import api from "./services/api";
+
+import {
+  listarCobrancas,
+  cadastrarCobranca,
+  atualizarCobranca,
+  pagarCobranca,
+} from "./services/cobrancaService.js";
+
 import CobrancaForm from "./components/cobrancaForm";
 import CobrancaTable from "./components/cobrancaTable";
 import Pagination from "./components/pagination";
+
 import "./App.css";
 
 function App() {
+  // ==========================================
+  // ESTADOS
+  // ==========================================
+
   const [cobrancas, setCobrancas] = useState([]);
   const [pesquisa, setPesquisa] = useState("");
   const [paginaAtual, setPaginaAtual] = useState(0);
   const [totalPaginas, setTotalPaginas] = useState(0);
-  const [mostrarFormulario, setMostrarFormulario] = useState(false);
-  const [cobrancaEditando, setCobrancaEditando] = useState(null);
+
+  const [mostrarFormulario, setMostrarFormulario] =
+    useState(false);
+
+  const [cobrancaEditando, setCobrancaEditando] =
+    useState(null);
+
   const [loading, setLoading] = useState(false);
+
   const topoRef = useRef(null);
+
+  // ==========================================
+  // LISTAGEM DE COBRANÇAS
+  // ==========================================
+
+  async function buscarCobrancas() {
+    try {
+      const dados = await listarCobrancas(
+        paginaAtual,
+        pesquisa
+      );
+
+      setCobrancas(dados.content);
+      setTotalPaginas(dados.totalPages);
+    } catch (erro) {
+      console.error(
+        "Erro ao buscar cobranças:",
+        erro
+      );
+    }
+  }
 
   useEffect(() => {
     buscarCobrancas();
   }, [paginaAtual, pesquisa]);
 
-  async function buscarCobrancas() {
-    try {
-      const resposta = await api.get(
-        `/cobranca?page=${paginaAtual}&nome=${pesquisa}`
-      );
-      setCobrancas(resposta.data.content);
-      setTotalPaginas(resposta.data.totalPages);
-    } catch (erro) {
-      console.error(erro);
-    }
-  }
+  // ==========================================
+  // POSICIONAMENTO DO FORMULÁRIO
+  // ==========================================
 
   useEffect(() => {
     if (mostrarFormulario) {
@@ -40,38 +71,104 @@ function App() {
     }
   }, [mostrarFormulario]);
 
+  // ==========================================
+  // NOVA COBRANÇA
+  // ==========================================
+
+  const novaCobranca = () => {
+    setCobrancaEditando(null);
+    setMostrarFormulario(true);
+  };
+
+  // ==========================================
+  // EDITAR COBRANÇA
+  // ==========================================
+
+  const editarCobranca = (item) => {
+    setCobrancaEditando(item);
+    setMostrarFormulario(true);
+  };
+
+  // ==========================================
+  // CANCELAR FORMULÁRIO
+  // ==========================================
+
+  const cancelarFormulario = () => {
+    setMostrarFormulario(false);
+    setCobrancaEditando(null);
+  };
+
+  // ==========================================
+  // SALVAR COBRANÇA
+  // ==========================================
+
   const salvar = async (dados) => {
     setLoading(true);
+
     try {
       if (cobrancaEditando) {
-        await api.put(`/cobranca/${cobrancaEditando.id}`, dados);
-        alert("Cobrança atualizada com sucesso!"); // Alerta para edição
+        await atualizarCobranca(
+          cobrancaEditando.id,
+          dados
+        );
+
+        alert("Cobrança atualizada com sucesso!");
       } else {
-        await api.post("/cobranca", dados);
-        alert("Nova cobrança cadastrada com sucesso!"); // Alerta para nova
+        await cadastrarCobranca(dados);
+
+        alert("Nova cobrança cadastrada com sucesso!");
       }
 
-      setMostrarFormulario(false);
-      setCobrancaEditando(null);
-      buscarCobrancas();
+      cancelarFormulario();
+
+      await buscarCobrancas();
     } catch (erro) {
-      alert("Erro ao salvar");
+      console.error(
+        "Erro ao salvar cobrança:",
+        erro
+      );
+
+      alert("Erro ao salvar cobrança.");
     } finally {
       setLoading(false);
     }
   };
 
+  // ==========================================
+  // REGISTRAR PAGAMENTO
+  // ==========================================
+
   const pagar = async (id) => {
-    if (!window.confirm("Confirmar pagamento?")) return;
+    if (!window.confirm("Confirmar pagamento?")) {
+      return;
+    }
 
     try {
-      await api.put(`/cobranca/${id}/pagar/`);
-      buscarCobrancas();
+      await pagarCobranca(id);
+
+      await buscarCobrancas();
     } catch (erro) {
-      console.error("Erro real:", erro.response || erro);
-      alert("Erro ao pagar");
+      console.error(
+        "Erro ao pagar cobrança:",
+        erro.response || erro
+      );
+
+      alert("Erro ao pagar cobrança.");
     }
   };
+
+  // ==========================================
+  // PESQUISA
+  // ==========================================
+
+  const alterarPesquisa = (valor) => {
+    setPesquisa(valor);
+    setPaginaAtual(0);
+  };
+
+  // ==========================================
+  // INTERFACE
+  // ==========================================
 
   return (
     <>
@@ -82,38 +179,42 @@ function App() {
       {!mostrarFormulario && (
         <button
           className="btn-novaCobranca"
-          onClick={() => {
-            setCobrancaEditando(null);
-            setMostrarFormulario(true);
-          }}
+          onClick={novaCobranca}
         >
           ➕ Nova Cobrança
         </button>
       )}
+
       {mostrarFormulario && (
-       <CobrancaForm
-  key={cobrancaEditando?.id ?? "nova-cobranca"}
-  onSalvar={salvar}
-  onCancelar={() => setMostrarFormulario(false)}
-  cobrancaEditando={cobrancaEditando}
-  loading={loading}
-/>
+        <CobrancaForm
+          key={
+            cobrancaEditando?.id ??
+            "nova-cobranca"
+          }
+          onSalvar={salvar}
+          onCancelar={cancelarFormulario}
+          cobrancaEditando={cobrancaEditando}
+          loading={loading}
+        />
       )}
+
       <div className="busca-container">
         <input
           placeholder="Buscar por nome..."
+          aria-label="Buscar cobrança por nome"
           value={pesquisa}
-          onChange={(e) => setPesquisa(e.target.value)}
+          onChange={(e) =>
+            alterarPesquisa(e.target.value)
+          }
         />
       </div>
+
       <CobrancaTable
         cobrancas={cobrancas}
-        onEditar={(item) => {
-          setCobrancaEditando(item);
-          setMostrarFormulario(true);
-        }}
+        onEditar={editarCobranca}
         onPagar={pagar}
       />
+
       <Pagination
         paginaAtual={paginaAtual}
         totalPaginas={totalPaginas}

@@ -1,7 +1,19 @@
-import axios from 'axios';
+import axios from "axios";
+
+// ==========================================
+// CONFIGURAÇÃO CENTRAL DA API
+// ==========================================
 
 const api = axios.create({
-  baseURL: 'http://localhost:8080' // Verifique se o seu backend está nessa porta!
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    "http://localhost:8080",
+
+  timeout: 15000,
+
+  headers: {
+    "Content-Type": "application/json",
+  },
 });
 
 export default api;
