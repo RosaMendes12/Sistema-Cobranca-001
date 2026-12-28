@@ -19,11 +19,13 @@ import useMediaQuery from "../../hooks/useMediaQuery";
 import "./Sidebar.css";
 
 // ==========================================
-// CHAVE DO LOCALSTORAGE
+// CONSTANTES
 // ==========================================
 
 const SIDEBAR_STORAGE_KEY =
   "cobranca_sidebar_recolhida";
+
+const MOBILE_QUERY = "(max-width: 768px)";
 
 // ==========================================
 // CONFIGURAÇÃO DO MENU
@@ -90,9 +92,7 @@ function Sidebar({
   // RESPONSIVIDADE
   // ==========================================
 
-  const isMobile = useMediaQuery(
-    "(max-width: 768px)"
-  );
+  const isMobile = useMediaQuery(MOBILE_QUERY);
 
   // ==========================================
   // ESTADOS
@@ -129,14 +129,31 @@ function Sidebar({
   }, [recolhida]);
 
   // ==========================================
-  // RESETAR MENU AO MUDAR DE RESOLUÇÃO
+  // MONITORAR MUDANÇAS DE RESOLUÇÃO
   // ==========================================
 
   useEffect(() => {
-    if (!isMobile) {
-      setMenuMobileAberto(false);
+    const mediaQuery =
+      window.matchMedia(MOBILE_QUERY);
+
+    function handleMediaChange(event) {
+      if (!event.matches) {
+        setMenuMobileAberto(false);
+      }
     }
-  }, [isMobile]);
+
+    mediaQuery.addEventListener(
+      "change",
+      handleMediaChange
+    );
+
+    return () => {
+      mediaQuery.removeEventListener(
+        "change",
+        handleMediaChange
+      );
+    };
+  }, []);
 
   // ==========================================
   // CONTROLAR MENU MOBILE
@@ -144,6 +161,7 @@ function Sidebar({
 
   useEffect(() => {
     const dialog = dialogRef.current;
+    const botaoAbrir = botaoAbrirRef.current;
 
     if (!isMobile || !menuMobileAberto || !dialog) {
       return;
@@ -166,7 +184,12 @@ function Sidebar({
       document.body.style.overflow =
         overflowAnterior;
 
-      botaoAbrirRef.current?.focus();
+      if (
+        botaoAbrir?.isConnected &&
+        window.matchMedia(MOBILE_QUERY).matches
+      ) {
+        botaoAbrir.focus();
+      }
     };
   }, [isMobile, menuMobileAberto]);
 

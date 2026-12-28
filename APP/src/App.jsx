@@ -1,5 +1,10 @@
 
-import { useState, useEffect, useRef } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+} from "react";
 
 import {
   listarCobrancas,
@@ -42,7 +47,7 @@ function App() {
   // LISTAGEM DE COBRANÇAS
   // ==========================================
 
-  async function buscarCobrancas() {
+  const buscarCobrancas = useCallback(async () => {
     try {
       const dados = await listarCobrancas(
         paginaAtual,
@@ -57,11 +62,11 @@ function App() {
         erro
       );
     }
-  }
+  }, [paginaAtual, pesquisa]);
 
   useEffect(() => {
     buscarCobrancas();
-  }, [paginaAtual, pesquisa]);
+  }, [buscarCobrancas]);
 
   // ==========================================
   // POSICIONAMENTO DO FORMULÁRIO
