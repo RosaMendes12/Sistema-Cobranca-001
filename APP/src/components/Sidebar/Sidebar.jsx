@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import {
   LayoutDashboard,
@@ -10,7 +10,11 @@ import {
   Wallet,
   ChevronsLeft,
   ChevronsRight,
+  Menu,
+  X,
 } from "lucide-react";
+
+import useMediaQuery from "../../hooks/useMediaQuery";
 
 import "./Sidebar.css";
 
@@ -83,15 +87,31 @@ function Sidebar({
   onMenuChange,
 }) {
   // ==========================================
-  // ESTADO DO MENU
+  // RESPONSIVIDADE
+  // ==========================================
+
+  const isMobile = useMediaQuery(
+    "(max-width: 768px)"
+  );
+
+  // ==========================================
+  // ESTADOS
   // ==========================================
 
   const [recolhida, setRecolhida] = useState(
     recuperarPreferenciaSidebar
   );
 
+  const [menuMobileAberto, setMenuMobileAberto] =
+    useState(false);
+
+  const dialogRef = useRef(null);
+  const botaoAbrirRef = useRef(null);
+
+  const modoRecolhido = !isMobile && recolhida;
+
   // ==========================================
-  // SALVAR PREFERÊNCIA
+  // SALVAR PREFERÊNCIA DO DESKTOP
   // ==========================================
 
   useEffect(() => {
@@ -109,7 +129,65 @@ function Sidebar({
   }, [recolhida]);
 
   // ==========================================
-  // ALTERNAR MENU
+  // RESETAR MENU AO MUDAR DE RESOLUÇÃO
+  // ==========================================
+
+  useEffect(() => {
+    if (!isMobile) {
+      setMenuMobileAberto(false);
+    }
+  }, [isMobile]);
+
+  // ==========================================
+  // CONTROLAR MENU MOBILE
+  // ==========================================
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (!isMobile || !menuMobileAberto || !dialog) {
+      return;
+    }
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    const overflowAnterior =
+      document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      if (dialog.open) {
+        dialog.close();
+      }
+
+      document.body.style.overflow =
+        overflowAnterior;
+
+      botaoAbrirRef.current?.focus();
+    };
+  }, [isMobile, menuMobileAberto]);
+
+  // ==========================================
+  // ABRIR MENU MOBILE
+  // ==========================================
+
+  function abrirMenuMobile() {
+    setMenuMobileAberto(true);
+  }
+
+  // ==========================================
+  // FECHAR MENU MOBILE
+  // ==========================================
+
+  function fecharMenuMobile() {
+    setMenuMobileAberto(false);
+  }
+
+  // ==========================================
+  // ALTERNAR MENU DESKTOP
   // ==========================================
 
   function alternarSidebar() {
@@ -119,16 +197,27 @@ function Sidebar({
   }
 
   // ==========================================
-  // INTERFACE
+  // SELECIONAR ITEM DO MENU
   // ==========================================
 
-  return (
-    <aside
-      className={`sidebar ${
-        recolhida ? "sidebar-recolhida" : ""
-      }`}
-      aria-label="Menu lateral"
-    >
+  function selecionarMenu(item) {
+    if (!item.disponivel) {
+      return;
+    }
+
+    onMenuChange?.(item.id);
+
+    if (isMobile) {
+      fecharMenuMobile();
+    }
+  }
+
+  // ==========================================
+  // CONTEÚDO DA SIDEBAR
+  // ==========================================
+
+  const conteudoSidebar = (
+    <>
       {/* IDENTIDADE VISUAL */}
 
       <div className="sidebar-brand">
@@ -136,7 +225,7 @@ function Sidebar({
           <Wallet size={24} aria-hidden="true" />
         </div>
 
-        {!recolhida && (
+        {!modoRecolhido && (
           <div className="sidebar-brand-text">
             <span className="sidebar-brand-name">
               CobraGestão
@@ -147,6 +236,18 @@ function Sidebar({
             </span>
           </div>
         )}
+
+        {isMobile && (
+          <button
+            type="button"
+            className="sidebar-mobile-close"
+            onClick={fecharMenuMobile}
+            aria-label="Fechar menu"
+            autoFocus
+          >
+            <X size={22} aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       {/* MENU PRINCIPAL */}
@@ -156,7 +257,7 @@ function Sidebar({
         className="sidebar-navigation"
         aria-label="Menu principal"
       >
-        {!recolhida && (
+        {!modoRecolhido && (
           <span className="sidebar-menu-title">
             MENU PRINCIPAL
           </span>
@@ -180,7 +281,7 @@ function Sidebar({
                       : ""
                   }`}
                   onClick={() =>
-                    onMenuChange?.(item.id)
+                    selecionarMenu(item)
                   }
                   disabled={!item.disponivel}
                   aria-current={
@@ -202,7 +303,7 @@ function Sidebar({
                     aria-hidden="true"
                   />
 
-                  {!recolhida && (
+                  {!modoRecolhido && (
                     <>
                       <span className="sidebar-menu-label">
                         {item.label}
@@ -222,41 +323,103 @@ function Sidebar({
         </ul>
       </nav>
 
-      {/* RODAPÉ DA SIDEBAR */}
+      {/* RODAPÉ DA SIDEBAR DESKTOP */}
 
-      <div className="sidebar-footer">
+      {!isMobile && (
+        <div className="sidebar-footer">
+          <button
+            type="button"
+            className="sidebar-toggle"
+            onClick={alternarSidebar}
+            aria-label={
+              recolhida
+                ? "Expandir menu"
+                : "Recolher menu"
+            }
+            title={
+              recolhida
+                ? "Expandir menu"
+                : "Recolher menu"
+            }
+          >
+            {recolhida ? (
+              <ChevronsRight
+                size={20}
+                aria-hidden="true"
+              />
+            ) : (
+              <ChevronsLeft
+                size={20}
+                aria-hidden="true"
+              />
+            )}
+
+            {!recolhida && (
+              <span>Recolher menu</span>
+            )}
+          </button>
+        </div>
+      )}
+    </>
+  );
+
+  // ==========================================
+  // INTERFACE MOBILE
+  // ==========================================
+
+  if (isMobile) {
+    return (
+      <>
         <button
+          ref={botaoAbrirRef}
           type="button"
-          className="sidebar-toggle"
-          onClick={alternarSidebar}
-          aria-label={
-            recolhida
-              ? "Expandir menu"
-              : "Recolher menu"
-          }
-          title={
-            recolhida
-              ? "Expandir menu"
-              : "Recolher menu"
-          }
+          className="sidebar-mobile-trigger"
+          onClick={abrirMenuMobile}
+          aria-label="Abrir menu"
+          aria-haspopup="dialog"
+          aria-expanded={menuMobileAberto}
+          aria-controls="sidebar-mobile-dialog"
         >
-          {recolhida ? (
-            <ChevronsRight
-              size={20}
-              aria-hidden="true"
-            />
-          ) : (
-            <ChevronsLeft
-              size={20}
-              aria-hidden="true"
-            />
-          )}
-
-          {!recolhida && (
-            <span>Recolher menu</span>
-          )}
+          <Menu size={24} aria-hidden="true" />
         </button>
-      </div>
+
+        <dialog
+          ref={dialogRef}
+          id="sidebar-mobile-dialog"
+          className="sidebar-mobile-dialog"
+          aria-label="Menu lateral"
+          onCancel={(event) => {
+            event.preventDefault();
+            fecharMenuMobile();
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              fecharMenuMobile();
+            }
+          }}
+        >
+          <aside className="sidebar sidebar-mobile">
+            {conteudoSidebar}
+          </aside>
+        </dialog>
+      </>
+    );
+  }
+
+  // ==========================================
+  // INTERFACE DESKTOP E TABLET
+  // ==========================================
+
+  return (
+    <aside
+      className={`sidebar ${
+        modoRecolhido
+          ? "sidebar-recolhida"
+          : ""
+      }`}
+      aria-label="Menu lateral"
+    >
+      {conteudoSidebar}
     </aside>
   );
 }

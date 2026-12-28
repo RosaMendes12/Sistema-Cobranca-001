@@ -19,7 +19,6 @@
   transition: width var(--transition-normal);
 }
 
-
 /* =========================================
    SIDEBAR RECOLHIDA
 ========================================= */
@@ -27,7 +26,6 @@
 .sidebar.sidebar-recolhida {
   width: var(--sidebar-collapsed-width);
 }
-
 
 /* =========================================
    IDENTIDADE VISUAL
@@ -83,7 +81,6 @@
   white-space: nowrap;
 }
 
-
 /* =========================================
    NAVEGAÇÃO PRINCIPAL
 ========================================= */
@@ -113,7 +110,6 @@
   white-space: nowrap;
 }
 
-
 /* =========================================
    LISTA DE ITENS
 ========================================= */
@@ -132,7 +128,6 @@
   width: 100%;
 }
 
-
 /* =========================================
    BOTÕES DO MENU
 ========================================= */
@@ -144,7 +139,6 @@
 
   width: 100%;
   min-height: 46px;
-
   padding: 12px;
 
   background-color: transparent;
@@ -180,8 +174,9 @@
   min-width: 0;
 
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-
 
 /* =========================================
    MENU ATIVO
@@ -197,7 +192,6 @@
 .sidebar-menu-button.sidebar-menu-active:hover:not(:disabled) {
   background-color: var(--color-primary-hover);
 }
-
 
 /* =========================================
    MÓDULOS INDISPONÍVEIS
@@ -226,7 +220,6 @@
   white-space: nowrap;
 }
 
-
 /* =========================================
    RODAPÉ DA SIDEBAR
 ========================================= */
@@ -237,7 +230,6 @@
 
   border-top: 1px solid var(--color-sidebar-hover);
 }
-
 
 /* =========================================
    BOTÃO EXPANDIR / RECOLHER
@@ -250,7 +242,6 @@
 
   width: 100%;
   min-height: 44px;
-
   padding: 12px;
 
   background-color: transparent;
@@ -283,9 +274,8 @@
   color: var(--color-text-white);
 }
 
-
 /* =========================================
-   AJUSTES DO MODO RECOLHIDO
+   MODO RECOLHIDO
 ========================================= */
 
 .sidebar-recolhida .sidebar-brand {
@@ -308,23 +298,214 @@
   padding-right: var(--spacing-sm);
 }
 
+/* =========================================
+   BOTÃO HAMBÚRGUER - MOBILE
+========================================= */
+
+.sidebar-mobile-trigger {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  background-color: var(--color-sidebar);
+  color: var(--color-text-white);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-md);
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast);
+}
+
+.sidebar-mobile-trigger:hover {
+  background-color: var(--color-sidebar-hover);
+}
+
+/* =========================================
+   DIALOG - MENU MOBILE
+========================================= */
+
+.sidebar-mobile-dialog {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: 0;
+
+  width: min(300px, 88vw);
+
+  height: 100vh;
+  height: 100dvh;
+
+  max-width: none;
+  max-height: none;
+
+  margin: 0;
+  padding: 0;
+
+  background-color: var(--color-sidebar);
+  color: var(--color-sidebar-text);
+
+  border: none;
+  outline: none;
+
+  overflow: hidden;
+
+  box-shadow: var(--shadow-lg);
+}
+
+.sidebar-mobile-dialog[open] {
+  animation: sidebar-slide-in 250ms ease-out;
+}
+
+/* =========================================
+   OVERLAY - FUNDO ESCURECIDO
+========================================= */
+
+.sidebar-mobile-dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.65);
+
+  animation: sidebar-backdrop-in 250ms ease-out;
+}
+
+/* =========================================
+   SIDEBAR DENTRO DO DIALOG
+========================================= */
+
+.sidebar.sidebar-mobile {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  border-right: none;
+
+  transition: none;
+}
+
+.sidebar-mobile .sidebar-brand {
+  flex-shrink: 0;
+  gap: var(--spacing-sm);
+  padding: 12px;
+}
+
+.sidebar-mobile .sidebar-brand-text {
+  flex: 1;
+}
+
+.sidebar-mobile .sidebar-brand-name {
+  font-size: var(--font-size-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-mobile .sidebar-brand-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-mobile .sidebar-brand-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.sidebar-mobile .sidebar-navigation {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* =========================================
+   BOTÃO FECHAR MENU MOBILE
+========================================= */
+
+.sidebar-mobile-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  background-color: transparent;
+  color: var(--color-sidebar-text);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.sidebar-mobile-close:hover {
+  background-color: var(--color-sidebar-hover);
+  color: var(--color-text-white);
+}
+
+/* =========================================
+   ANIMAÇÃO DE ENTRADA DO MENU
+========================================= */
+
+@keyframes sidebar-slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* =========================================
+   ANIMAÇÃO DO OVERLAY
+========================================= */
+
+@keyframes sidebar-backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
 
 /* =========================================
    ACESSIBILIDADE
 ========================================= */
 
 .sidebar-menu-button:focus-visible,
-.sidebar-toggle:focus-visible {
+.sidebar-toggle:focus-visible,
+.sidebar-mobile-close:focus-visible {
   outline: 2px solid var(--color-primary-light);
   outline-offset: 2px;
 }
 
+.sidebar-mobile-trigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
 
 /* =========================================
-   RESPONSIVIDADE INICIAL
+   RESPONSIVIDADE - TABLETS
 ========================================= */
 
-@media (max-width: 768px) {
+@media (min-width: 769px) and (max-width: 1024px) {
   .sidebar-navigation {
     padding-top: var(--spacing-md);
   }
@@ -332,12 +513,49 @@
   .sidebar-menu-button {
     min-height: 44px;
   }
+}
 
-  .sidebar-brand {
-    min-height: 64px;
+/* =========================================
+   RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 768px) {
+  .sidebar-mobile-trigger {
+    display: inline-flex;
+
+    position: fixed;
+    top: 12px;
+    left: 16px;
+
+    z-index: 100;
+  }
+
+  .sidebar-mobile .sidebar-brand {
+    min-height: 72px;
+  }
+
+  .sidebar-mobile .sidebar-navigation {
+    padding-top: var(--spacing-md);
+  }
+
+  .sidebar-mobile .sidebar-menu-button {
+    min-height: 48px;
   }
 }
 
+/* =========================================
+   TELAS MUITO PEQUENAS
+========================================= */
+
+@media (max-width: 360px) {
+  .sidebar-mobile .sidebar-menu-badge {
+    display: none;
+  }
+
+  .sidebar-mobile .sidebar-brand-description {
+    font-size: 10px;
+  }
+}
 
 /* =========================================
    PREFERÊNCIA POR MOVIMENTO REDUZIDO
@@ -346,7 +564,14 @@
 @media (prefers-reduced-motion: reduce) {
   .sidebar,
   .sidebar-menu-button,
-  .sidebar-toggle {
+  .sidebar-toggle,
+  .sidebar-mobile-trigger,
+  .sidebar-mobile-close {
     transition: none;
+  }
+
+  .sidebar-mobile-dialog[open],
+  .sidebar-mobile-dialog::backdrop {
+    animation: none;
   }
 }
