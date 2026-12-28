@@ -1,25 +1,76 @@
+
 /* ==========================================================================
    CONTAINER PRINCIPAL
    ========================================================================== */
 
 #root {
   width: 100%;
-  max-width: 1600px;
+  max-width: none;
   min-height: 100vh;
-  margin: 0 auto;
-  padding: var(--spacing-xl);
+  margin: 0;
+  padding: 0;
 }
 
 /* ==========================================================================
-   TÍTULO PRINCIPAL
+   LAYOUT ADMINISTRATIVO
    ========================================================================== */
 
-#root > h1 {
+.app-layout {
+  display: flex;
+  align-items: stretch;
+
+  width: 100%;
+  min-height: 100vh;
+
+  background-color: var(--color-background);
+}
+
+/* ==========================================================================
+   CONTEÚDO PRINCIPAL
+   ========================================================================== */
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+
+  padding: var(--spacing-xl);
+
+  background-color: var(--color-background);
+}
+
+.cobrancas-page {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   CABEÇALHO DA PÁGINA
+   ========================================================================== */
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.page-heading h1 {
   color: var(--color-text);
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-bold);
-  text-align: center;
-  margin-bottom: var(--spacing-xl);
+
+  margin: 0 0 var(--spacing-xs);
+}
+
+.page-description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
 }
 
 /* ==========================================================================
@@ -283,24 +334,36 @@
 }
 
 /* ==========================================================================
-   TABELA DE COBRANÇAS
+   CONTAINER DA TABELA
    ========================================================================== */
 
-.tabela-cobranca {
+.cobrancas-table-wrapper {
   width: 100%;
-  margin-top: var(--spacing-md);
+  min-width: 0;
 
-  border-collapse: separate;
-  border-spacing: 0;
+  overflow-x: auto;
 
   background-color: var(--color-surface);
 
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 
-  overflow: hidden;
-
   box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   TABELA DE COBRANÇAS
+   ========================================================================== */
+
+.tabela-cobranca {
+  width: 100%;
+  min-width: 900px;
+  margin: 0;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  background-color: var(--color-surface);
 }
 
 /* ==========================================================================
@@ -436,6 +499,7 @@
 
   transition:
     background-color var(--transition-fast),
+    color var(--transition-fast),
     border-color var(--transition-fast);
 }
 
@@ -464,18 +528,13 @@
    ========================================================================== */
 
 @media (max-width: 1024px) {
-  #root {
+  .app-main {
     padding: var(--spacing-lg);
   }
 
   .tabela-cobranca th,
   .tabela-cobranca td {
     padding: 12px;
-  }
-
-  .tabela-cobranca {
-    display: block;
-    overflow-x: auto;
   }
 }
 
@@ -484,13 +543,18 @@
    ========================================================================== */
 
 @media (max-width: 600px) {
-  #root {
+  .app-main {
     padding: var(--spacing-md);
   }
 
-  #root > h1 {
-    font-size: 24px;
+  .page-heading {
+    flex-direction: column;
+    align-items: stretch;
     margin-bottom: var(--spacing-lg);
+  }
+
+  .page-heading h1 {
+    font-size: 24px;
   }
 
   .btn-novaCobranca {
@@ -526,5 +590,16 @@
 
   .paginacao-controles span {
     font-size: var(--font-size-xs);
+  }
+}
+
+/* ==========================================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tabela-cobranca tbody tr,
+  .paginacao-controles button {
+    transition: none;
   }
 }

@@ -1,0 +1,352 @@
+
+/* =========================================
+   SIDEBAR - ESTRUTURA PRINCIPAL
+========================================= */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  width: var(--sidebar-width);
+  min-height: 100vh;
+
+  background-color: var(--color-sidebar);
+  color: var(--color-sidebar-text);
+
+  border-right: 1px solid var(--color-sidebar-hover);
+
+  transition: width var(--transition-normal);
+}
+
+
+/* =========================================
+   SIDEBAR RECOLHIDA
+========================================= */
+
+.sidebar.sidebar-recolhida {
+  width: var(--sidebar-collapsed-width);
+}
+
+
+/* =========================================
+   IDENTIDADE VISUAL
+========================================= */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+
+  min-height: var(--header-height);
+  padding: var(--spacing-md);
+
+  border-bottom: 1px solid var(--color-sidebar-hover);
+}
+
+.sidebar-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+
+  border-radius: var(--radius-lg);
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sidebar-brand-name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-white);
+
+  white-space: nowrap;
+}
+
+.sidebar-brand-description {
+  font-size: var(--font-size-xs);
+  color: var(--color-sidebar-muted);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   NAVEGAÇÃO PRINCIPAL
+========================================= */
+
+.sidebar-navigation {
+  flex: 1;
+  min-height: 0;
+
+  padding: var(--spacing-lg) var(--spacing-sm);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-menu-title {
+  display: block;
+
+  padding: 0 var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.6px;
+
+  color: var(--color-sidebar-muted);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   LISTA DE ITENS
+========================================= */
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-menu-item {
+  width: 100%;
+}
+
+
+/* =========================================
+   BOTÕES DO MENU
+========================================= */
+
+.sidebar-menu-button {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+
+  width: 100%;
+  min-height: 46px;
+
+  padding: 12px;
+
+  background-color: transparent;
+  color: var(--color-sidebar-text);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.sidebar-menu-button svg {
+  flex-shrink: 0;
+}
+
+.sidebar-menu-button:hover:not(:disabled) {
+  background-color: var(--color-sidebar-hover);
+  color: var(--color-text-white);
+}
+
+.sidebar-menu-label {
+  flex: 1;
+  min-width: 0;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   MENU ATIVO
+========================================= */
+
+.sidebar-menu-button.sidebar-menu-active {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+
+  font-weight: var(--font-weight-semibold);
+}
+
+.sidebar-menu-button.sidebar-menu-active:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+
+/* =========================================
+   MÓDULOS INDISPONÍVEIS
+========================================= */
+
+.sidebar-menu-button:disabled {
+  color: var(--color-sidebar-muted);
+
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.sidebar-menu-badge {
+  flex-shrink: 0;
+
+  padding: 3px 6px;
+
+  background-color: var(--color-sidebar-hover);
+  color: var(--color-sidebar-muted);
+
+  border-radius: var(--radius-sm);
+
+  font-size: 10px;
+  font-weight: var(--font-weight-medium);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   RODAPÉ DA SIDEBAR
+========================================= */
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: var(--spacing-md) var(--spacing-sm);
+
+  border-top: 1px solid var(--color-sidebar-hover);
+}
+
+
+/* =========================================
+   BOTÃO EXPANDIR / RECOLHER
+========================================= */
+
+.sidebar-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 12px;
+
+  background-color: transparent;
+  color: var(--color-sidebar-muted);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.sidebar-toggle svg {
+  flex-shrink: 0;
+}
+
+.sidebar-toggle span {
+  white-space: nowrap;
+}
+
+.sidebar-toggle:hover {
+  background-color: var(--color-sidebar-hover);
+  color: var(--color-text-white);
+}
+
+
+/* =========================================
+   AJUSTES DO MODO RECOLHIDO
+========================================= */
+
+.sidebar-recolhida .sidebar-brand {
+  justify-content: center;
+  padding: var(--spacing-sm);
+}
+
+.sidebar-recolhida .sidebar-menu-button {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.sidebar-recolhida .sidebar-toggle {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.sidebar-recolhida .sidebar-navigation {
+  padding-left: var(--spacing-sm);
+  padding-right: var(--spacing-sm);
+}
+
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+.sidebar-menu-button:focus-visible,
+.sidebar-toggle:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE INICIAL
+========================================= */
+
+@media (max-width: 768px) {
+  .sidebar-navigation {
+    padding-top: var(--spacing-md);
+  }
+
+  .sidebar-menu-button {
+    min-height: 44px;
+  }
+
+  .sidebar-brand {
+    min-height: 64px;
+  }
+}
+
+
+/* =========================================
+   PREFERÊNCIA POR MOVIMENTO REDUZIDO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar-menu-button,
+  .sidebar-toggle {
+    transition: none;
+  }
+}

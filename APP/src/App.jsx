@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useRef } from "react";
 
 import {
@@ -7,6 +8,7 @@ import {
   pagarCobranca,
 } from "./services/cobrancaService.js";
 
+import Sidebar from "./components/Sidebar/Sidebar";
 import CobrancaForm from "./components/cobrancaForm";
 import CobrancaTable from "./components/cobrancaTable";
 import Pagination from "./components/pagination";
@@ -17,6 +19,9 @@ function App() {
   // ==========================================
   // ESTADOS
   // ==========================================
+
+  const [menuAtivo, setMenuAtivo] =
+    useState("cobrancas");
 
   const [cobrancas, setCobrancas] = useState([]);
   const [pesquisa, setPesquisa] = useState("");
@@ -171,56 +176,90 @@ function App() {
   // ==========================================
 
   return (
-    <>
-      <div ref={topoRef}></div>
+    <div className="app-layout">
 
-      <h1>Sistema de Cobrança</h1>
+      {/* MENU LATERAL */}
 
-      {!mostrarFormulario && (
-        <button
-          className="btn-novaCobranca"
-          onClick={novaCobranca}
-        >
-          ➕ Nova Cobrança
-        </button>
-      )}
-
-      {mostrarFormulario && (
-        <CobrancaForm
-          key={
-            cobrancaEditando?.id ??
-            "nova-cobranca"
-          }
-          onSalvar={salvar}
-          onCancelar={cancelarFormulario}
-          cobrancaEditando={cobrancaEditando}
-          loading={loading}
-        />
-      )}
-
-      <div className="busca-container">
-        <input
-          placeholder="Buscar por nome..."
-          aria-label="Buscar cobrança por nome"
-          value={pesquisa}
-          onChange={(e) =>
-            alterarPesquisa(e.target.value)
-          }
-        />
-      </div>
-
-      <CobrancaTable
-        cobrancas={cobrancas}
-        onEditar={editarCobranca}
-        onPagar={pagar}
+      <Sidebar
+        menuAtivo={menuAtivo}
+        onMenuChange={setMenuAtivo}
       />
 
-      <Pagination
-        paginaAtual={paginaAtual}
-        totalPaginas={totalPaginas}
-        onChange={setPaginaAtual}
-      />
-    </>
+      {/* CONTEÚDO PRINCIPAL */}
+
+      <main className="app-main">
+
+        {menuAtivo === "cobrancas" && (
+          <section
+            className="cobrancas-page"
+            aria-labelledby="titulo-cobrancas"
+          >
+            <div ref={topoRef}></div>
+
+            <div className="page-heading">
+              <div>
+                <h1 id="titulo-cobrancas">
+                  Cobranças
+                </h1>
+
+                <p className="page-description">
+                  Gerencie suas cobranças em um só lugar.
+                </p>
+              </div>
+
+              {!mostrarFormulario && (
+                <button
+                  type="button"
+                  className="btn-novaCobranca"
+                  onClick={novaCobranca}
+                >
+                  ➕ Nova Cobrança
+                </button>
+              )}
+            </div>
+
+            {mostrarFormulario && (
+              <CobrancaForm
+                key={
+                  cobrancaEditando?.id ??
+                  "nova-cobranca"
+                }
+                onSalvar={salvar}
+                onCancelar={cancelarFormulario}
+                cobrancaEditando={cobrancaEditando}
+                loading={loading}
+              />
+            )}
+
+            <div className="busca-container">
+              <input
+                placeholder="Buscar por nome..."
+                aria-label="Buscar cobrança por nome"
+                value={pesquisa}
+                onChange={(e) =>
+                  alterarPesquisa(e.target.value)
+                }
+              />
+            </div>
+
+            <div className="cobrancas-table-wrapper">
+              <CobrancaTable
+                cobrancas={cobrancas}
+                onEditar={editarCobranca}
+                onPagar={pagar}
+              />
+            </div>
+
+            <Pagination
+              paginaAtual={paginaAtual}
+              totalPaginas={totalPaginas}
+              onChange={setPaginaAtual}
+            />
+          </section>
+        )}
+
+      </main>
+    </div>
   );
 }
 
